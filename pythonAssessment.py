@@ -67,6 +67,24 @@ def identify_most_common_word(text):
     return most_common_word
 
 
+def calculate_average_word_length(text):
+    """Return the average length of the words in the text as a float."""
+    # Punctuation is not matched by \w, so it never counts toward word length
+    words = re.findall(r"\b\w+\b", text)
+
+    # No words (empty text or only punctuation) means an average of 0
+    if len(words) == 0:
+        return 0.0
+
+    # Add up the length of every word
+    total_letters = 0
+    for word in words:
+        total_letters += len(word)
+
+    # Dividing with / always gives a float in Python
+    return total_letters / len(words)
+
+
 def main():
     """Run the program."""
     article = read_article(ARTICLE_FILE)
