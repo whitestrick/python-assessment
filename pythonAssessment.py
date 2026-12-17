@@ -39,6 +39,34 @@ def count_specific_word(text, word):
     return count
 
 
+def identify_most_common_word(text):
+    """Return the word that appears most often in the text, or None if there are no words."""
+    words = re.findall(r"\b\w+\b", text.lower())
+
+    # An empty string has no words, so there is no most common word
+    if len(words) == 0:
+        return None
+
+    # Build a dictionary like {"the": 40, "apple": 12, ...}
+    word_counts = {}
+    for word in words:
+        if word in word_counts:
+            word_counts[word] += 1
+        else:
+            word_counts[word] = 1
+
+    # Find the word with the highest count
+    most_common_word = None
+    highest_count = 0
+    for word, count in word_counts.items():
+        # ">" (not ">=") means that on a tie the word seen first wins
+        if count > highest_count:
+            highest_count = count
+            most_common_word = word
+
+    return most_common_word
+
+
 def main():
     """Run the program."""
     article = read_article(ARTICLE_FILE)
