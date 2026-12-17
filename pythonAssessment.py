@@ -121,10 +121,49 @@ def count_sentences(text):
     return sentence_count
 
 
+def ask_for_word():
+    """Ask the user for a word and keep asking until they type something."""
+    word = ""
+    # The while loop repeats as long as the word is still empty
+    while word == "":
+        word = input("Enter the word you want to count: ").strip()
+        if word == "":
+            print("You did not type anything. Please try again.")
+    return word
+
+
 def main():
-    """Run the program."""
+    """Run the program: read the article, ask for a word, and show every result."""
     article = read_article(ARTICLE_FILE)
-    print(f"Article loaded: {len(article)} characters")
+
+    # If the file was missing or empty there is nothing to analyze
+    if article == "":
+        print("Nothing to analyze. Please check that the article file exists.")
+        return
+
+    print("News Article Analysis")
+    print("---------------------")
+
+    # 1. Count a specific word chosen by the user
+    search_word = ask_for_word()
+    word_count = count_specific_word(article, search_word)
+    print(f"The word '{search_word}' appears {word_count} time(s).")
+
+    # 2. Most common word
+    most_common_word = identify_most_common_word(article)
+    print(f"Most common word: {most_common_word}")
+
+    # 3. Average word length, rounded to 2 decimal places for display
+    average_length = calculate_average_word_length(article)
+    print(f"Average word length: {average_length:.2f} characters")
+
+    # 4. Number of paragraphs
+    paragraph_count = count_paragraphs(article)
+    print(f"Number of paragraphs: {paragraph_count}")
+
+    # 5. Number of sentences
+    sentence_count = count_sentences(article)
+    print(f"Number of sentences: {sentence_count}")
 
 
 # Only run main() when this file is run directly, not when it is imported
