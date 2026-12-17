@@ -103,6 +103,24 @@ def count_paragraphs(text):
     return paragraph_count
 
 
+def count_sentences(text):
+    """Return the number of sentences, ending with a period, ! or ?."""
+    # Cut the text at every run of . ! or ? (so "..." or "?!" is one cut)
+    pieces = re.split(r"[.!?]+", text)
+
+    # Count only the pieces that contain a letter or digit.
+    # This skips empty leftovers such as the closing quote ” after the last period.
+    sentence_count = 0
+    for piece in pieces:
+        if re.search(r"\w", piece):
+            sentence_count += 1
+
+    # The lab says an empty string counts as 1 sentence
+    if sentence_count == 0:
+        return 1
+    return sentence_count
+
+
 def main():
     """Run the program."""
     article = read_article(ARTICLE_FILE)
