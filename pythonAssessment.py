@@ -85,6 +85,24 @@ def calculate_average_word_length(text):
     return total_letters / len(words)
 
 
+def count_paragraphs(text):
+    """Return the number of paragraphs, where paragraphs are separated by blank lines."""
+    # A blank line is a newline, optional spaces, then another newline
+    # strip() removes blank lines at the very start and end of the text
+    blocks = re.split(r"\n\s*\n", text.strip())
+
+    # Count only the blocks that contain real text
+    paragraph_count = 0
+    for block in blocks:
+        if block.strip() != "":
+            paragraph_count += 1
+
+    # The lab says an empty string counts as 1 paragraph
+    if paragraph_count == 0:
+        return 1
+    return paragraph_count
+
+
 def main():
     """Run the program."""
     article = read_article(ARTICLE_FILE)
